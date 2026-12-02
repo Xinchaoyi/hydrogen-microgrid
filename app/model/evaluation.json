@@ -1,0 +1,501 @@
+{
+  "ran_at_utc": "2026-12-02T01:40:12.174572+00:00",
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "base_model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "environment": {
+    "python": "3.11.9",
+    "device": "cuda",
+    "device_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.55.4",
+    "peft": "0.17.1",
+    "compute_dtype": "torch.bfloat16"
+  },
+  "train": {
+    "data_origin": "Hand-authored synthetic questions. No real site data.",
+    "size": 100,
+    "per_class": {
+      "alert": 20,
+      "tariff": 20,
+      "overview": 20,
+      "hydrogen": 20,
+      "electric": 20
+    },
+    "seed": 214,
+    "epochs": 4,
+    "batch_size": 8,
+    "steps": 52,
+    "learning_rate": 0.0005,
+    "optimizer": "AdamW",
+    "loss": "Full-vocabulary cross entropy for the expected next token",
+    "epoch_mean_loss": [
+      1.2160914754867553,
+      0.7961376488208771,
+      0.1708565381495282,
+      0.11356924436462577
+    ],
+    "seconds": 6.99,
+    "peak_allocated_cuda_mib": 2394.6,
+    "lora": {
+      "rank": 8,
+      "alpha": 16,
+      "dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "trainable_parameters": 540672,
+    "all_parameters_with_adapter": 494573440,
+    "trainable_percent": 0.10932087254827108,
+    "adapter_bytes": 2175168
+  },
+  "test": {
+    "size": 35,
+    "protocol": "Same prompt, candidate token set and held-out samples for base and LoRA.",
+    "base": {
+      "correct": 16,
+      "accuracy": 0.45714285714285713,
+      "macro_f1": 0.3655555555555555,
+      "per_class": {
+        "overview": {
+          "support": 7,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "electric": {
+          "support": 7,
+          "precision": 0.46153846153846156,
+          "recall": 0.8571428571428571,
+          "f1": 0.6
+        },
+        "hydrogen": {
+          "support": 7,
+          "precision": 1.0,
+          "recall": 0.2857142857142857,
+          "f1": 0.4444444444444444
+        },
+        "alert": {
+          "support": 7,
+          "precision": 0.3333333333333333,
+          "recall": 0.14285714285714285,
+          "f1": 0.2
+        },
+        "tariff": {
+          "support": 7,
+          "precision": 0.4117647058823529,
+          "recall": 1.0,
+          "f1": 0.5833333333333334
+        }
+      },
+      "confusion_labels": [
+        "overview",
+        "electric",
+        "hydrogen",
+        "alert",
+        "tariff"
+      ],
+      "confusion_truth_by_prediction": [
+        [
+          0,
+          6,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          6,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          6
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          7
+        ]
+      ]
+    },
+    "lora": {
+      "correct": 32,
+      "accuracy": 0.9142857142857143,
+      "macro_f1": 0.912948717948718,
+      "per_class": {
+        "overview": {
+          "support": 7,
+          "precision": 0.875,
+          "recall": 1.0,
+          "f1": 0.9333333333333333
+        },
+        "electric": {
+          "support": 7,
+          "precision": 1.0,
+          "recall": 0.8571428571428571,
+          "f1": 0.9230769230769231
+        },
+        "hydrogen": {
+          "support": 7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "alert": {
+          "support": 7,
+          "precision": 0.7777777777777778,
+          "recall": 1.0,
+          "f1": 0.875
+        },
+        "tariff": {
+          "support": 7,
+          "precision": 1.0,
+          "recall": 0.7142857142857143,
+          "f1": 0.8333333333333334
+        }
+      },
+      "confusion_labels": [
+        "overview",
+        "electric",
+        "hydrogen",
+        "alert",
+        "tariff"
+      ],
+      "confusion_truth_by_prediction": [
+        [
+          7,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          7,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          5
+        ]
+      ]
+    },
+    "predictions": [
+      {
+        "question": "我刚来接班，要一个不超过几句话的双能源运行快报。",
+        "expected": "overview",
+        "base": "electric",
+        "base_score": 0.773705005645752,
+        "lora": "overview",
+        "lora_score": 0.9999997615814209
+      },
+      {
+        "question": "若向站长汇报当前整套装置，哪些整体指标值得提？",
+        "expected": "overview",
+        "base": "tariff",
+        "base_score": 0.48077553510665894,
+        "lora": "overview",
+        "lora_score": 0.9999991655349731
+      },
+      {
+        "question": "先别拆设备，把供电与供气盘面合起来说一下。",
+        "expected": "overview",
+        "base": "electric",
+        "base_score": 0.8842931985855103,
+        "lora": "overview",
+        "lora_score": 0.9999998807907104
+      },
+      {
+        "question": "这套电氢协同设施目前大体表现怎样？",
+        "expected": "overview",
+        "base": "electric",
+        "base_score": 0.8713732361793518,
+        "lora": "overview",
+        "lora_score": 0.9999961853027344
+      },
+      {
+        "question": "给管理端一份运行小结，电、氢都覆盖。",
+        "expected": "overview",
+        "base": "electric",
+        "base_score": 0.775996208190918,
+        "lora": "overview",
+        "lora_score": 0.9999997615814209
+      },
+      {
+        "question": "想知道示例工况的整体面貌和主要变化。",
+        "expected": "overview",
+        "base": "electric",
+        "base_score": 0.665554404258728,
+        "lora": "overview",
+        "lora_score": 0.9997661709785461
+      },
+      {
+        "question": "值守人员打开仪表盘，今天从全局能看到什么？",
+        "expected": "overview",
+        "base": "electric",
+        "base_score": 0.743870735168457,
+        "lora": "overview",
+        "lora_score": 0.9999995231628418
+      },
+      {
+        "question": "PV输出下去之后，交流母线供需还能对上吗？",
+        "expected": "electric",
+        "base": "electric",
+        "base_score": 0.8483549952507019,
+        "lora": "electric",
+        "lora_score": 0.9999808073043823
+      },
+      {
+        "question": "请把蓄电设备现在的荷电状态读给我。",
+        "expected": "electric",
+        "base": "alert",
+        "base_score": 0.5107357501983643,
+        "lora": "electric",
+        "lora_score": 0.9999985694885254
+      },
+      {
+        "question": "想了解公用电网这个时刻承担了多少千瓦。",
+        "expected": "electric",
+        "base": "electric",
+        "base_score": 0.6042664051055908,
+        "lora": "overview",
+        "lora_score": 0.9999992847442627
+      },
+      {
+        "question": "能帮我看一下峰值用能在哪个钟点，只算电的部分？",
+        "expected": "electric",
+        "base": "electric",
+        "base_score": 0.4114023745059967,
+        "lora": "electric",
+        "lora_score": 0.9924221634864807
+      },
+      {
+        "question": "机组回馈出来的电量有没有覆盖一点现场需求？",
+        "expected": "electric",
+        "base": "electric",
+        "base_score": 0.7601274251937866,
+        "lora": "electric",
+        "lora_score": 0.9999476671218872
+      },
+      {
+        "question": "请列出跟配电侧平衡有关的各项功率。",
+        "expected": "electric",
+        "base": "electric",
+        "base_score": 0.3661413788795471,
+        "lora": "electric",
+        "lora_score": 0.9999808073043823
+      },
+      {
+        "question": "太阳能出力消纳由现场用电还是电网承担？",
+        "expected": "electric",
+        "base": "electric",
+        "base_score": 0.7712491154670715,
+        "lora": "electric",
+        "lora_score": 0.9998161196708679
+      },
+      {
+        "question": "制氢回路的产出率每小时为多少公斤？",
+        "expected": "hydrogen",
+        "base": "tariff",
+        "base_score": 0.4523007273674011,
+        "lora": "hydrogen",
+        "lora_score": 0.9993730187416077
+      },
+      {
+        "question": "氢瓶组在班末的剩余质量是多少？",
+        "expected": "hydrogen",
+        "base": "alert",
+        "base_score": 0.406278520822525,
+        "lora": "hydrogen",
+        "lora_score": 0.9999408721923828
+      },
+      {
+        "question": "想看一下供给用氢端后多出的氢气进了哪里。",
+        "expected": "hydrogen",
+        "base": "hydrogen",
+        "base_score": 0.3305151164531708,
+        "lora": "hydrogen",
+        "lora_score": 0.9999845027923584
+      },
+      {
+        "question": "反算氢气回转为电时要消耗的工质质量。",
+        "expected": "hydrogen",
+        "base": "tariff",
+        "base_score": 0.4826717972755432,
+        "lora": "hydrogen",
+        "lora_score": 0.9997263550758362
+      },
+      {
+        "question": "如果把产气、取用和存气一起核对，氢这条链路怎样守恒？",
+        "expected": "hydrogen",
+        "base": "tariff",
+        "base_score": 0.4494423568248749,
+        "lora": "hydrogen",
+        "lora_score": 0.9993146657943726
+      },
+      {
+        "question": "读一下储氢设施的期末余量与班初差值。",
+        "expected": "hydrogen",
+        "base": "hydrogen",
+        "base_score": 0.5708872675895691,
+        "lora": "hydrogen",
+        "lora_score": 0.9996645450592041
+      },
+      {
+        "question": "现场产氢能否覆盖当班用氢，不足量是多少？",
+        "expected": "hydrogen",
+        "base": "electric",
+        "base_score": 0.5919418334960938,
+        "lora": "hydrogen",
+        "lora_score": 0.9933034777641296
+      },
+      {
+        "question": "运行日志里哪些条目需要值班员立即确认？",
+        "expected": "alert",
+        "base": "tariff",
+        "base_score": 0.710744321346283,
+        "lora": "alert",
+        "lora_score": 0.9999929666519165
+      },
+      {
+        "question": "检测到氢气余量穿过保护线时，需要核验哪些读数？",
+        "expected": "alert",
+        "base": "alert",
+        "base_score": 0.7466089725494385,
+        "lora": "alert",
+        "lora_score": 0.9999889135360718
+      },
+      {
+        "question": "看到设备可用标识变灰，可能该查哪个事件？",
+        "expected": "alert",
+        "base": "tariff",
+        "base_score": 0.5105034112930298,
+        "lora": "alert",
+        "lora_score": 0.9999384880065918
+      },
+      {
+        "question": "请标出出现供能异常的时间和判据。",
+        "expected": "alert",
+        "base": "tariff",
+        "base_score": 0.5517755150794983,
+        "lora": "alert",
+        "lora_score": 0.9997889399528503
+      },
+      {
+        "question": "站控的报警队列目前优先跟进什么？",
+        "expected": "alert",
+        "base": "tariff",
+        "base_score": 0.7356178760528564,
+        "lora": "alert",
+        "lora_score": 0.9999634027481079
+      },
+      {
+        "question": "燃料电池没出力，帮我按故障假设列复核顺序。",
+        "expected": "alert",
+        "base": "tariff",
+        "base_score": 0.6500830054283142,
+        "lora": "alert",
+        "lora_score": 0.9999990463256836
+      },
+      {
+        "question": "罐内库存过低有触发系统提示吗？",
+        "expected": "alert",
+        "base": "tariff",
+        "base_score": 0.49009379744529724,
+        "lora": "alert",
+        "lora_score": 0.9874693155288696
+      },
+      {
+        "question": "这一班为电网供电支付的金额合计为多少？",
+        "expected": "tariff",
+        "base": "tariff",
+        "base_score": 0.885138750076294,
+        "lora": "tariff",
+        "lora_score": 0.9999688863754272
+      },
+      {
+        "question": "能不能解释晚间价格信号对买电账单的作用？",
+        "expected": "tariff",
+        "base": "tariff",
+        "base_score": 0.6648566722869873,
+        "lora": "tariff",
+        "lora_score": 0.9999744892120361
+      },
+      {
+        "question": "假设把用电移到每度更便宜的时段，支出怎样变？",
+        "expected": "tariff",
+        "base": "tariff",
+        "base_score": 0.5812360048294067,
+        "lora": "tariff",
+        "lora_score": 0.9970006346702576
+      },
+      {
+        "question": "我想比较尖峰费率和低谷费率的差值。",
+        "expected": "tariff",
+        "base": "tariff",
+        "base_score": 0.5045801997184753,
+        "lora": "alert",
+        "lora_score": 0.9912319779396057
+      },
+      {
+        "question": "已知分时单价，怎么逐个时间桶估算外购费用？",
+        "expected": "tariff",
+        "base": "tariff",
+        "base_score": 0.7910575270652771,
+        "lora": "tariff",
+        "lora_score": 0.9988717436790466
+      },
+      {
+        "question": "有无必要根据时段报价调整电解过程的用电时间？",
+        "expected": "tariff",
+        "base": "tariff",
+        "base_score": 0.5384008288383484,
+        "lora": "alert",
+        "lora_score": 0.932417631149292
+      },
+      {
+        "question": "最贵的一度电是在什么时候买的？",
+        "expected": "tariff",
+        "base": "tariff",
+        "base_score": 0.8530693650245667,
+        "lora": "tariff",
+        "lora_score": 0.9990509152412415
+      }
+    ]
+  }
+}

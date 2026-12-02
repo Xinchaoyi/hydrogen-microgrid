@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f0">
+  <title>氢电协同 · 电氢微电网运行助手</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true"><span>H₂</span></div>
+        <div><strong>氢电协同</strong><span class="brand-suffix">微电网运行助手</span></div>
+      </div>
+      <div class="status-pill" id="model-status" data-status="waiting" role="status">
+        <span class="status-dot" aria-hidden="true"></span><span>正在连接模型服务</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-heading">
+      <div>
+        <h1>电氢耦合微电网运行助手</h1>
+        <p>查看电氢联动运行数据，按场景提问并追溯回答依据。</p>
+      </div>
+      <div class="dataset-tag"><span class="dataset-icon" aria-hidden="true"></span>课程演示数据</div>
+    </div>
+
+    <section class="scenario-bar" aria-label="演示场景">
+      <div class="scenarios" role="group" aria-label="选择场景">
+        <span class="group-label">演示场景</span>
+        <button type="button" aria-pressed="true" data-scenario="sunny">光伏高出力</button>
+        <button type="button" aria-pressed="false" data-scenario="evening">晚峰高负荷</button>
+        <button type="button" aria-pressed="false" data-scenario="constrained">低氢库存</button>
+      </div>
+      <p id="scenario-description" aria-live="polite">正在读取场景数据…</p>
+    </section>
+
+    <section id="kpis" class="kpis" aria-label="运行指标" aria-busy="true">
+      <div class="kpi-card"><div class="kpi-placeholder"></div></div>
+      <div class="kpi-card"><div class="kpi-placeholder"></div></div>
+      <div class="kpi-card"><div class="kpi-placeholder"></div></div>
+      <div class="kpi-card"><div class="kpi-placeholder"></div></div>
+    </section>
+
+    <div class="workspace">
+      <section class="panel profile-panel" aria-labelledby="profile-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="profile-title">运行曲线</h2>
+            <p id="profile-subtitle">分时运行数据</p>
+          </div>
+          <div id="profile-switch" class="profile-switch" role="group" aria-label="曲线类型" hidden>
+            <button type="button" data-profile="power" aria-pressed="true">电侧</button>
+            <button type="button" data-profile="hydrogen" aria-pressed="false">氢侧</button>
+          </div>
+        </div>
+        <div id="series-legend" class="series-legend"></div>
+        <div class="plot" id="plot">
+          <canvas id="profile-chart" role="img" aria-label="分时运行曲线"></canvas>
+          <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+          <p id="chart-status" role="status">正在读取曲线…</p>
+        </div>
+        <details class="table-details" id="profile-details" hidden>
+          <summary>查看完整分时数据</summary>
+          <div class="table-scroll" id="profile-table"></div>
+        </details>
+      </section>
+
+      <section class="panel assistant-panel" aria-labelledby="assistant-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="assistant-title">运行问答</h2>
+            <p>回答基于当前场景数据</p>
+          </div>
+          <div class="assistant-icon" aria-hidden="true">✦</div>
+        </div>
+        <form id="ask-form">
+          <label for="question">运行问题</label>
+          <textarea id="question" name="question" maxlength="180" rows="2" placeholder="例如：当前场景的氢库存需要关注什么？" required></textarea>
+          <div class="form-actions">
+            <span id="ask-message" role="status"></span>
+            <button type="submit" class="submit-button" id="ask-button" disabled>分析问题</button>
+          </div>
+        </form>
+        <div class="suggestions" id="suggestions" aria-label="示例问题"></div>
+        <div id="answer-slot" class="answer-slot" aria-live="polite" aria-atomic="false">
+          <div class="answer-empty">
+            <span class="empty-icon" aria-hidden="true">≋</span>
+            <p>提交问题后，分析结果和数据依据会显示在这里。</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap site-footer"><span>电氢耦合微电网 · 课程演示</span><span>场景采用合成数据，仅供教学分析。</span></footer>
+</body>
+</html>
