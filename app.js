@@ -361,6 +361,17 @@ function renderAnswer(result) {
   answerSlot.replaceChildren(block);
 }
 
+byId("preview-answer").addEventListener("click", () => {
+  const exampleTopics = { sunny: "electric", evening: "alert", constrained: "hydrogen" };
+  const entry = cases[activeScenario.id];
+  if (analysisOnce) analysisOnce.cancelled = true;
+  renderAnswer({
+    ...entry.answers[exampleTopics[activeScenario.id]],
+    source: entry.scenario.source,
+    mode: "示例结果",
+  });
+});
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (askButton.disabled) return;

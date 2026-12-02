@@ -255,6 +255,18 @@ th { position: sticky; top: 0; background: var(--pale); color: var(--deep); }
 
 .suggestions button:hover:not(:disabled) { background: #e7f1e8; border-color: #cdddce; }
 .suggestions button:disabled { opacity: .65; }
+.preview-button {
+  margin-top: 12px;
+  border: 1px solid #bed4c7;
+  border-radius: 8px;
+  background: #edf7ef;
+  padding: 8px 12px;
+  color: #16563e;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.preview-button:hover { background: #e1f2e6; }
 .answer-slot { margin-top: 14px; }
 .answer-empty { min-height: 75px; display: flex; align-items: center; gap: 10px; border: 1px dashed #d7e2d6; border-radius: 8px; padding: 9px 12px; color: var(--muted); }
 .answer-empty p { margin: 0; font-size: .875rem; line-height: 1.55; }
