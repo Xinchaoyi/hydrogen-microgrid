@@ -6,11 +6,15 @@ app_port: 7860
 
 # 电氢耦合微电网运行助手
 
+[打开公开网页演示](https://xinchaoyi.github.io/hydrogen-microgrid/)
+
+网页加载后即可切换三组工况并查看运行曲线。首次提问会下载约 340 MB 的模型和运行组件。浏览器使用 WebAssembly 运行合并并量化后的 Qwen2.5 与 LoRA，根据意图展示当前工况的数据依据。网页发布文件位于本仓库的 [gh-pages 分支](https://github.com/Xinchaoyi/hydrogen-microgrid/tree/gh-pages)。
+
 Web 界面展示三组电氢微电网教学工况。Qwen2.5-0.5B-Instruct 和适配器在服务端识别中文问题意图，Python 根据工况给出数值、时段和单位。首次部署构建镜像时下载约 1 GB 的基础权重。代码仓库包含训练好的 LoRA 适配器、合成语料和评估记录。
 
-## GitHub 与公网部署
+## Python 服务与 Docker 部署
 
-将目录中的文件上传到 GitHub 仓库根目录。根目录应直接包含 Dockerfile、README.md 和 app 目录。GitHub 仓库用于提交源码。赋予老师浏览器访问权限的 HTTPS 链接由运行此 Docker 容器的托管平台提供。GitHub Pages 的静态托管不支持 Python 服务。
+若需独立托管 Python 版，根目录应直接包含 Dockerfile、README.md 和 app 目录。容器托管平台可以为 Python 版提供 HTTPS 访问地址。
 
 可用的路径包括已有 Docker 主机，或支持 Docker 的 Hugging Face Space。使用 Hugging Face 时创建公开的 Docker Space，并将本目录内容提交到该 Space 的仓库。容器在 7860 端口服务。平台的 Docker Space 创建资格和空闲休眠规则见 [Hugging Face Spaces 官方文档](https://huggingface.co/docs/hub/spaces-overview)。
 
